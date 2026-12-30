@@ -295,6 +295,7 @@ A.gtake=()=>choose(pull);A.gpush=()=>choose(push);
 A.gcfg=()=>{ls(localStorage,CK,$('gc').value.trim());st.md5='';keep();say('ID guardado.');draw()};
 A.gcon=()=>{if(!window.google?.accounts)return say('Google no cargó. Revisa tu internet.');google.accounts.oauth2.initTokenClient({client_id:cid(),scope:API+'auth/drive.appdata',callback:r=>{if(!r.access_token)return say('No se pudo conectar.');tok={t:r.access_token,exp:Date.now()+(r.expires_in-60)*1000};ls(sessionStorage,TK,tok);gbar();sync()}}).requestAccessToken({prompt:''})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>{const e=document.activeElement;if(!document.hidden&&!(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)))sync()},30000);
 draw();sync();
 </script>
 
